@@ -6,6 +6,8 @@ from gencontent import generate_page
 # Define our paths
 dir_path_static = "./static"
 dir_path_public = "./public"
+dir_path_content = "./content"
+template_path = "./template.html"
 
 def main():
     print("Deleting public directory...")
@@ -18,9 +20,9 @@ def main():
     # Generate the index page
     print("Generating page...")
     generate_page(
-        os.path.join("content", "index.md"),
-        "template.html",
-        os.path.join("public", "index.html")
+        os.path.join(dir_path_content, "index.md"),
+        template_path,
+        os.path.join(dir_path_public, "index.html")
     )
 
 if __name__ == "__main__":
