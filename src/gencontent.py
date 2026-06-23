@@ -1,4 +1,5 @@
 import os
+
 from markdown_blocks import markdown_to_html_node
 
 def generate_page(from_path: str, template_path: str, dest_path: str) -> None:
@@ -38,3 +39,27 @@ def extract_title(markdown):
         if line.startswith("# "):
             return line[2:].strip()
     raise Exception("No H1 header found in markdown")
+
+
+def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
+    # Iterate over every entry in the content directory
+    for filename in os.listdir(dir_path_content):
+        # Create full paths for the source and destination
+        from_path = os.path.join(dir_path_content, filename)
+        dest_path = os.path.join(dest_dir_path, filename)
+
+        # Check if the entry is a file
+        if os.path.isfile(from_path):
+            # We only care about markdown files
+            if filename.endswith(".md"):
+                # Change the extension from .md to .html for the destination
+                dest_html_path = dest_path.replace(".md", ".html")
+                print(f"Generating page: {from_path} -> {dest_html_path}")
+                
+                # Use your existing generate_page function to do the heavy lifting
+                generate_page(from_path, template_path, dest_html_path)
+        else:
+            # If it's a directory, we recurse!
+            # First, ensure the directory exists in the destination (public) folder
+            os.makedirs(dest_path, exist_ok=True)
+            generate_pages_recursive(from_path, template_path, dest_path)
